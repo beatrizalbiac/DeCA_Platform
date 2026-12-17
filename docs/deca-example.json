@@ -1,0 +1,42 @@
+{
+  "id": "3f2a9c1e-5b7d-4e8a-9c21-7d4e5f6a8b90",
+  "status": "issued",
+  "version": 1,
+  "shipper": {
+    "nif": "B12345678",
+    "name": "Distribuciones Norte S.L.",
+    "address": "Calle Mayor 10, 01001 Vitoria-Gasteiz"
+  },
+  "carrier": {
+    "nif": "B87654321",
+    "name": "Transportes Rápidos S.L."
+  },
+  "transportDate": "2027-02-10",
+  "vehicle": {
+    "tractorPlate": "1234ABC",
+    "trailerPlate": "R5678BCD"
+  },
+  "specialAuthorization": null,
+  "remarks": "Entregar antes de las 14:00",
+  "shipments": [
+    {
+      "position": 1,
+      "origin": "Vitoria-Gasteiz",
+      "destination": "Zaragoza",
+      "goodsNature": "Material de oficina",
+      "weightKg": 1200
+    },
+    {
+      "position": 2,
+      "origin": "Vitoria-Gasteiz",
+      "destination": "Huesca",
+      "goodsNature": "Mobiliario",
+      "weightKg": 800
+    }
+  ],
+  "publicUrl": "https://example.com/d/token-de-ejemplo",
+  "createdAt": "2027-02-09T08:30:00Z",
+  "updatedAt": "2027-02-09T09:15:00Z",
+  "issuedAt": "2027-02-09T09:15:00Z",
+  "completedAt": null
+}

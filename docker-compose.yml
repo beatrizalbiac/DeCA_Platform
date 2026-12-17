@@ -1,0 +1,18 @@
+# Base de datos SOLO para desarrollo local. En AWS se usa RDS (MariaDB) con credenciales de Parameter Store.
+# La primera vez que arranca, crea las tablas a partir de db/schema.sql.
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root-local
+      MARIADB_DATABASE: deca
+      MARIADB_USER: deca
+      MARIADB_PASSWORD: deca
+    ports:
+      - '3307:3306'
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  mariadb_data:
