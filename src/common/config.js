@@ -10,7 +10,13 @@ function required(name) {
 export const config = {
   port: Number(process.env.PORT ?? 3000),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  databaseUrl: required('DATABASE_URL'),
+  db: {
+    host: required('DB_HOST'),
+    port: Number(process.env.DB_PORT ?? 3306),
+    user: required('DB_USER'),
+    password: required('DB_PASSWORD'),
+    database: required('DB_NAME'),
+  },
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '8h',
   awsRegion: process.env.AWS_REGION ?? 'eu-west-1',

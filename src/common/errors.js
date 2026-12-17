@@ -1,6 +1,4 @@
 // Errores y gestor de errores comunes. Formato: { error, message, details? }
-import { ZodError } from 'zod';
-
 export class AppError extends Error {
   constructor(status, error, message, details) {
     super(message);
@@ -31,13 +29,6 @@ export function notFoundHandler(req, _res, next) {
 
 // Express 5 envía aquí también los errores de las funciones async.
 export function errorHandler(err, _req, res, _next) {
-  if (err instanceof ZodError) {
-    return res.status(400).json({
-      error: 'VALIDATION_ERROR',
-      message: 'Datos de entrada no válidos',
-      details: err.issues.map((i) => ({ field: i.path.join('.'), issue: i.code })),
-    });
-  }
   if (err instanceof AppError) {
     return res.status(err.status).json({
       error: err.error,

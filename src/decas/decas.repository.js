@@ -1,2 +1,2 @@
-// Parte 3: acceso a datos de decas con Prisma.
-// import { prisma } from '../common/prisma.js';
+// Parte 3: acceso a datos de decas con SQL (driver mariadb).
+// import { pool, withTransaction } from '../common/db.js';
