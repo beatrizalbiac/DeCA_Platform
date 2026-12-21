@@ -57,3 +57,28 @@ export async function createUser(companyId, email, passwordHash, role) {
   );
   return userId;
 }
+
+// DeCAs en los que la empresa aparece como expedidor o como transportista
+export async function searchDecasByNif(nif, filters) {
+  let sql = `SELECT id, status, shipper_nif, shipper_name, carrier_nif, carrier_name,
+               transport_date, current_version, created_at, issued_at, completed_at
+             FROM decas
+             WHERE (shipper_nif = ? OR carrier_nif = ?)`;
+  const params = [nif, nif];
+
+  if (filters.from) {
+    sql += ' AND created_at >= ?';
+    params.push(filters.from);
+  }
+  if (filters.to) {
+    sql += ' AND created_at < DATE_ADD(?, INTERVAL 1 DAY)';
+    params.push(filters.to);
+  }
+  if (filters.status) {
+    sql += ' AND status = ?';
+    params.push(filters.status);
+  }
+  sql += ' ORDER BY created_at DESC LIMIT 100';
+
+  return await pool.query(sql, params);
+}

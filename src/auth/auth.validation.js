@@ -108,3 +108,37 @@ export function validateNewUser(body) {
     role: body.role ?? 'member',
   };
 }
+
+const DECA_STATUSES = ['draft', 'issued', 'in_transit', 'completed'];
+
+// Fecha en formato AAAA-MM-DD
+function isValidDate(value) {
+  return typeof value === 'string' && value.length === 10 && !isNaN(Date.parse(value));
+}
+
+export function validateSearchQuery(query) {
+  const errors = [];
+
+  if (query.from !== undefined && !isValidDate(query.from)) {
+    errors.push({ field: 'from', issue: 'invalid_date' });
+  }
+  if (query.to !== undefined && !isValidDate(query.to)) {
+    errors.push({ field: 'to', issue: 'invalid_date' });
+  }
+  if (query.status !== undefined && !DECA_STATUSES.includes(query.status)) {
+    errors.push({ field: 'status', issue: 'invalid_value' });
+  }
+  if (errors.length === 0 && query.from && query.to && query.from > query.to) {
+    errors.push({ field: 'from', issue: 'after_to' });
+  }
+
+  if (errors.length > 0) {
+    throw badRequest('Filtros de búsqueda no válidos', errors);
+  }
+
+  return {
+    from: query.from ?? null,
+    to: query.to ?? null,
+    status: query.status ?? null,
+  };
+}
