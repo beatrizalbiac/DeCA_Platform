@@ -29,6 +29,12 @@ export function notFoundHandler(req, _res, next) {
 
 // Express 5 envía aquí también los errores de las funciones async.
 export function errorHandler(err, _req, res, _next) {
+  // JSON mal formado en el body
+  if (err.type === 'entity.parse.failed') {
+    return res
+      .status(400)
+      .json({ error: 'VALIDATION_ERROR', message: 'El body no es un JSON válido' });
+  }
   if (err instanceof AppError) {
     return res.status(err.status).json({
       error: err.error,
