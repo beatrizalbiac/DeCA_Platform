@@ -6,6 +6,7 @@ export const pool = mariadb.createPool({
   ...config.db,
   connectionLimit: 5,
   timezone: 'Z', // fechas en UTC
+  utcDates: true,
   insertIdAsNumber: true,
   decimalAsNumber: true,
 });
